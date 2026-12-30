@@ -59,13 +59,13 @@
       `claude/lookup-sources.md`; OpenAI — только если дойдёт до GPT-5.4 mini).
 - [x] Папка подготовлена к Claude Code (2026-12-30): `.gitignore`, `.claude/settings.json`,
       в `CLAUDE.md` текущий этап и правила общения.
-- [ ] Git (перенесён сюда с этапа 5): `git init`, первый коммит; приватный репозиторий
-      на GitHub — по желанию.
+- [x] Git (перенесён сюда с этапа 5): первый коммит (2026-12-30), публичный репозиторий
+      https://github.com/ntatanko/milon.
 - [x] ОК на `docs/BENCHMARK-PLAN.md`; черновик датасета — `benchmark/data/`.
 - [x] Сверка разметки в таблице (2026-12-26, все 70 строк).
 - [x] Промпты и JSON-схемы `v1` (2026-12-26): `benchmark/prompts/`, `benchmark/schema/`.
-- [ ] `run.py` и `score.py` — **следующий шаг, в Claude Code**.
-- [ ] Ключи в `benchmark/.env`: Anthropic Console (Haiku 5.5, Sonnet 5.6) и Gemini API (3.5 Flash-Lite).
+- [x] `run.py` и `score.py` (2026-12-30), проверены на выдуманных ответах, без платных запросов.
+- [ ] **Следующий шаг.** Ключи в `benchmark/.env`: Anthropic Console (Haiku 5.5, Sonnet 5.6) и Gemini API (3.5 Flash-Lite).
       Уточнить, от кого текущий платный ключ.
 - [x] Датасет и метрики (утверждены вместе с планом):
 
