@@ -1,7 +1,7 @@
 # BENCHMARK-PLAN — план бенчмарка LLM (этап 3)
 
-План от 2026-12-24. **Статус: план утверждён, датасет сверен 2026-12-26 (70 строк), промпты и схемы `v1` готовы; следующий шаг — `run.py` и `score.py`, затем ключи и smoke-тест.**
-Таблица для сверки: https://claude.ai/artifact/8k1Tqon4MUVHzg47fw3JLn. Код ещё не написан.
+План от 2026-12-24. **Статус: план утверждён, датасет сверен 2026-12-26 (70 строк), промпты и схемы `v1`, `run.py` и `score.py` готовы; следующий шаг — ключи и smoke-тест.**
+Таблица для сверки: https://claude.ai/artifact/8k1Tqon4MUVHzg47fw3JLn.
 Требования — `ARCHITECTURE.md` → «Бенчмарк промпта»; кандидаты и риски —
 `discussions/llm-provider.md`. Здесь — как именно это делаем.
 
@@ -178,6 +178,8 @@ benchmark/
   schema/       lookup.json, reverse.json
   run.py        запросы → results/<run>.jsonl
   score.py      метрики → таблица + список ошибок
+  test_benchmark.py  бесплатные тесты на выдуманных ответах
+  requirements.txt   версии библиотек
   results/      сырые ответы, в .gitignore
 ```
 - Скрипты короткие: `argparse` наверху, одна функция `process()`.
@@ -189,6 +191,23 @@ benchmark/
 - `run.py` запускает Наталья, а не Claude Code: запросы платные.
 - Сырой ответ сохраняется всегда: метрики можно пересчитать без новых запросов.
 
+### Команды
+```
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r benchmark/requirements.txt
+python -m unittest discover benchmark                              # тесты, бесплатно
+python benchmark/run.py --model haiku --mode off --dry-run         # показать запросы, бесплатно
+python benchmark/run.py --model haiku --mode off --smoke           # 3 запроса, платно
+python benchmark/run.py --model haiku --mode off                   # весь прогон, платно
+python benchmark/score.py --errors                                 # метрики, бесплатно
+```
+- Режимы: `haiku` — `off`, `low`; `gemini` — `minimal`, `low`; `sonnet` — `medium`.
+- `--candidates` добавляет кандидатов префиксов, `--split dev` берёт строки для настройки промпта.
+- Повторный запуск той же команды досылает только строки без ответа. Новый текст промпта —
+  новый файл версии (`lookup_v2.md` и `reverse_v2.md`) и `--prompt-version v2`.
+- Ударение считается по номеру ударной гласной, поэтому ошибка в согласной его не портит.
+- Транскрипция английских слов (МФА) считается отдельно от транскрипции иврита.
+
 ## Шаги
 - [x] 1. ОК на этот план.
 - [x] 2. Черновик датасета: 45 + 10 + 5 + 10 строк.
@@ -198,7 +217,8 @@ benchmark/
       буква), `manual-005` и `manual-007` (часть речи), `dev-008` (живое ударение).
       Закрыть до полного прогона.
 - [x] 4. Промпты `lookup_v1`, `reverse_v1` и JSON-схемы (2026-12-26). API ещё не проверены.
-- [ ] 4а. `run.py` и `score.py`; ключи в `benchmark/.env`.
+- [x] 4а. `run.py` и `score.py` (2026-12-30).
+- [ ] 4б. Ключи в `benchmark/.env`.
 - [ ] 5. Smoke-тест: 3 запроса на каждый API — принимается ли схема, сколько токенов.
 - [ ] 6. Настройка промпта на `dev`.
 - [ ] 7. Полный прогон, таблица результатов, разбор ошибок.

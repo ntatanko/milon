@@ -5,7 +5,7 @@
 Статус на 2026-12-30: **установка не отмечена ни для одного плагина** (чек-лист внизу).
 
 ## Машины
-- **M1 (MacBook Air) — основная машина проекта.** Объём RAM уточнить: `sysctl -n hw.memsize | awk '{print $1/1073741824" GB"}'`.
+- **M1 (MacBook Air) — основная машина проекта.** RAM 8 GB (проверено 2026-12-30): в таблице ниже действует строка «8 GB».
 - **M4** — запасная.
 - **NVIDIA DGX Spark** — удалённо по SSH, вспомогательная (см. раздел «DGX Spark» ниже).
 
@@ -182,7 +182,7 @@ x86-64 Linux. Обходные пути (самосборный `aapt2`) хру�
 
 ## Чек-лист включения
 **M1 (основная)**
-- [ ] Узнать RAM: `sysctl -n hw.memsize | awk '{print $1/1073741824" GB"}'` → выбрать строку таблицы выше
+- [x] Узнать RAM: 8 GB (2026-12-30), строка «8 GB» в таблице выше
 - [ ] `/opt/homebrew/bin` в `PATH`, `JAVA_HOME` → JBR Android Studio, `java -version` ≥ 17
 - [ ] `brew install JetBrains/utils/kotlin-lsp`, `which kotlin-lsp`
 - [ ] `/plugin install kotlin-lsp@claude-plugins-official`, проверка по шагам выше
