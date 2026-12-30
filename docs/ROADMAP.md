@@ -6,7 +6,7 @@
 
 **Допущения (поправить, если неверно):**
 - схема работы A: Android Studio на M1 + Pixel 6a по USB;
-- M1 — это MacBook Air; объём RAM ещё не проверен → планируем как для 8 GB (проверка
+- M1 — это MacBook Air; RAM 8 GB (проверено 2026-12-30) (проверка
   на Pixel, без эмулятора);
 - Gemini: второе мнение через Antigravity CLI (`agy`) + кандидат в бенчмарке через платный API;
   PAL не нужен.
@@ -89,7 +89,7 @@
 - [ ] Итог → `claude/lookup-sources.md` и ARCHITECTURE; закрыть вопрос в SPEC.
 
 ## Этап 4. Настройка M1 (параллельно с этапом 3)
-- [ ] RAM: `sysctl -n hw.memsize | awk '{print $1/1073741824" GB"}'` → строка таблицы в `PLUGINS.md`.
+- [x] RAM: 8 GB (2026-12-30) → в `PLUGINS.md` строка «8 GB»: без эмулятора, проверка на Pixel.
 - [ ] Homebrew, Android Studio, Android SDK, `JAVA_HOME` → JBR Studio.
 - [ ] Pixel 6a: параметры разработчика, отладка по USB, `adb devices`.
 - [ ] Пустой проект «Hello World» запускается на Pixel.
