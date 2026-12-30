@@ -14,6 +14,7 @@ import unicodedata
 import jsonschema
 
 from run import ROOT, load_rows, prefix_candidates, read_results
+from transcribe import transcribe
 
 ACUTE = "\u0301"
 VOWELS = "аеёиоуыэюя"
@@ -155,6 +156,12 @@ def compare(row, answer):
         check("transcription+stress", gold["transcription"], received, norm_tr)
         if gold["lemma_stress"]:
             check("lemma_stress", gold["lemma_stress"], answer.get("lemma_stress"))
+            # The same words transcribed by code from the answer's own niqqud and stress.
+            # Phrases have neither field, so model and code are compared on single words only.
+            code = transcribe(answer.get("lemma_niqqud") or "", answer.get("lemma_stress"))
+            for name, text in (("model", received), ("code", code)):
+                check(f"{name}: letters", gold["transcription"], text, without_stress)
+                check(f"{name}: letters+stress", gold["transcription"], text, norm_tr)
 
     check("prefix", gold["prefix"], answer.get("prefix"))
     check("pos", gold["pos"], answer.get("pos"))
@@ -223,7 +230,8 @@ def score_run(path, validators):
             if metric == "lemma":
                 correct, total = categories.get(row["category"], (0, 0))
                 categories[row["category"]] = (correct + ok, total + 1)
-            if not ok and answer:
+            # "model: ..." repeats the transcription metrics on fewer rows: do not list it twice.
+            if not ok and answer and not metric.startswith("model: "):
                 errors.append((row_id, row["category"], metric, expected, received))
     # Latency and price describe a word lookup, so the reverse search is left out.
     lookups = [r for r in records.values() if r["dataset"] != "reverse"]
@@ -284,6 +292,10 @@ def process(args):
     print("## Details\n")
     metrics = ["translation", "transcription", "stress", "lemma_stress", "ipa", "forms", "prefix", "pos",
                "register", "expression", "norm", "root", "binyan", "gender"]
+    print_table(["run", *metrics], [[r["run"], *(share(total(r, m)) for m in metrics)] for r in results])
+
+    print("## Transcription of single Hebrew words: written by the model or built by code\n")
+    metrics = ["model: letters", "code: letters", "model: letters+stress", "code: letters+stress"]
     print_table(["run", *metrics], [[r["run"], *(share(total(r, m)) for m in metrics)] for r in results])
 
     print("## Lemma by category\n")

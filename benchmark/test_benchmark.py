@@ -6,6 +6,18 @@ import unittest
 
 import run
 import score
+from transcribe import transcribe
+
+# Rules checked against the "Iris" dictionary: docs/ARCHITECTURE.md, the transcription table.
+IRIS_EXAMPLES = """
+לַהַב лаhав, הַשְׁמָדָה hашмада, מַחֲנֶה маханэ, נַחַל нахаль, רַחֲמִים рахамим, עֶרֶב эрэв, גְּאוֹנִי геони,
+מְעוֹרֵר меорэр, הָאָדֹם hаадом, מַרְאֶה маръэ, דִּשְׁאֵי дишъэй, סַלְעֵי салъэй, מְלָכִים мелахим, נְהָרוֹת неhарот,
+נְשִׁימָה нешима, סְפָרִים сфарим, בְּרֵכָה брэха, לַהֲבֵי лаhавэй, מַלְכָּה малька, יַלְדּוֹ яльдо, רַגְלוֹ рагло,
+יָפֶה яфе, יוֹם йом, יוּקְרָה юкра, יֶלֶד елед, יְלָדִים еладим, מְיוּחָד мейухад, הַיֶּלֶד hайелед, אֵין эйн,
+לְעֵת леэт, סִפְרֵי сифрэй, מַלְכֵי мальхэй, קְנֵי кнэй, תֵּבָה тэва, דֶּשֶׁא дэше, סֵפֶר сэфер, נֶשֶׁר нэшер,
+קָנֶה канэ, רֶגֶל рэгель, דּוֹפֵק дофек, מֶלֶךְ мелех, שֶׁמֶשׁ шемеш, הֶסְגֵּר hесгер, רוּחַ руах,
+שׁוֹמֵעַ шомеа
+"""
 
 
 def perfect_answer(row):
@@ -49,7 +61,9 @@ class BenchmarkTest(unittest.TestCase):
         answer = {**perfect_answer(row), **changes}
         parsed, reason = score.parse_answer(record_for(row, answer), self.validators)
         self.assertIsNone(reason)
-        return {metric for metric, ok, _, _ in score.compare(row, parsed) if not ok}
+        failed = {metric for metric, ok, _, _ in score.compare(row, parsed) if not ok}
+        return {metric for metric in failed if not metric.startswith("model: ")
+                and (not metric.startswith("code: ") or "lemma_niqqud" in changes)}
 
     def invalid_reason(self, row_id, record_changes=None, **changes):
         row = self.rows[row_id]
@@ -60,6 +74,23 @@ class BenchmarkTest(unittest.TestCase):
         for row_id in self.rows:
             with self.subTest(row_id):
                 self.assertEqual(self.failed(row_id), set())
+
+    def test_transcription_by_code(self):
+        for pair in IRIS_EXAMPLES.split(","):
+            word, expected = pair.split()
+            with self.subTest(word):
+                self.assertEqual(transcribe(word), expected)
+        for word in ("גִ׳יפּ", "ג׳ִיפּ"):  # the marks may come before or after the geresh
+            self.assertEqual(transcribe(word), "джип")
+        self.assertEqual(transcribe("חָכְמָה"), "хохма")            # qamats qatan
+        self.assertEqual(transcribe("חֶדֶר", "*חדר"), "хе́дэр")
+        self.assertEqual(transcribe("חֲנֻכָּה", "ח*נוכה"), "хану́ка")  # full spelling in lemma_stress
+        self.assertEqual(transcribe("חֶדֶר", "חדר"), "хедэр")        # no mark without a valid *
+        self.assertEqual(transcribe(""), "")
+
+    def test_transcription_by_code_is_scored_separately(self):
+        failed = self.failed("tap-001", transcription="хэ́дер", lemma_niqqud="חֶדֶר")
+        self.assertEqual(failed, {"transcription", "transcription+stress"})
 
     def test_prefix_candidates(self):
         def rests(word):
