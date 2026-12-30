@@ -1,0 +1,5 @@
+{"id": "reverse-001", "category": "ru_he", "query": "машина", "query_lang": "ru", "lang": "he", "gold": {"must_have_any": ["מכונית"], "also_ok": ["רכב", "אוטו", "מכונה"], "transcription": "мехони́т"}, "verified": true, "source": "", "note": ""}
+{"id": "reverse-002", "category": "ru_he", "query": "помощь", "query_lang": "ru", "lang": "he", "gold": {"must_have_any": ["עזרה"], "also_ok": ["סיוע"], "transcription": "эзра́"}, "verified": true, "source": "", "note": ""}
+{"id": "reverse-003", "category": "ru_he", "query": "выбирать", "query_lang": "ru", "lang": "he", "gold": {"must_have_any": ["בחר"], "also_ok": ["בירר"], "transcription": "баха́р"}, "verified": true, "source": "", "note": ""}
+{"id": "reverse-004", "category": "ru_he", "query": "грустный", "query_lang": "ru", "lang": "he", "gold": {"must_have_any": ["עצוב"], "also_ok": ["עגום", "נוגה"], "transcription": "ацу́в"}, "verified": true, "source": "", "note": ""}
+{"id": "reverse-005", "category": "ru_he", "query": "между прочим", "query_lang": "ru", "lang": "he", "gold": {"must_have_any": ["אגב", "דרך אגב"], "also_ok": [], "transcription": "ага́в"}, "verified": true, "source": "", "note": ""}

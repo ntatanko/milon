@@ -1,0 +1,283 @@
+{
+  "type": "object",
+  "properties": {
+    "surface": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string",
+      "enum": [
+        "he",
+        "en"
+      ]
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "lemma": {
+      "type": "string"
+    },
+    "lemma_niqqud": {
+      "type": "string"
+    },
+    "transcription": {
+      "type": "string"
+    },
+    "lemma_stress": {
+      "type": "string"
+    },
+    "norm": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tr": {
+              "type": "string"
+            },
+            "he": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tr",
+            "he"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pos": {
+      "type": "string",
+      "enum": [
+        "noun",
+        "verb",
+        "adjective",
+        "adverb",
+        "numeral",
+        "interjection",
+        "phrase",
+        "pronoun",
+        "preposition",
+        "conjunction",
+        "particle",
+        "proper_noun"
+      ]
+    },
+    "register": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "colloquial",
+        "slang",
+        "formal",
+        "literary"
+      ]
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "in_context": {
+      "type": "string"
+    },
+    "expression": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "translation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "translation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "he": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string"
+            },
+            "binyan": {
+              "type": "string",
+              "enum": [
+                "paal",
+                "nifal",
+                "piel",
+                "pual",
+                "hifil",
+                "hufal",
+                "hitpael",
+                "none"
+              ]
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "m",
+                "f",
+                "none"
+              ]
+            },
+            "plural": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/form"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "plural_construct": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/form"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "possessive_3ms": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/form"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "forms": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "infinitive": {
+                      "$ref": "#/$defs/form"
+                    },
+                    "past_3ms": {
+                      "$ref": "#/$defs/form"
+                    },
+                    "present_ms": {
+                      "$ref": "#/$defs/form"
+                    },
+                    "future_3ms": {
+                      "$ref": "#/$defs/form"
+                    }
+                  },
+                  "required": [
+                    "infinitive",
+                    "past_3ms",
+                    "present_ms",
+                    "future_3ms"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "root",
+            "binyan",
+            "gender",
+            "plural",
+            "plural_construct",
+            "possessive_3ms",
+            "forms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "en": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "past": {
+              "type": "string"
+            },
+            "past_participle": {
+              "type": "string"
+            },
+            "plural": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "past",
+            "past_participle",
+            "plural"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "surface",
+    "lang",
+    "prefix",
+    "lemma",
+    "lemma_niqqud",
+    "transcription",
+    "lemma_stress",
+    "norm",
+    "pos",
+    "register",
+    "translations",
+    "in_context",
+    "expression",
+    "he",
+    "en"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "form": {
+      "type": "object",
+      "properties": {
+        "he": {
+          "type": "string"
+        },
+        "tr": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "he",
+        "tr"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

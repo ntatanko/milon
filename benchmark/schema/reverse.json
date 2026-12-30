@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "lemma": {
+            "type": "string"
+          },
+          "transcription": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "string",
+            "enum": [
+              "noun",
+              "verb",
+              "adjective",
+              "adverb",
+              "numeral",
+              "interjection",
+              "phrase",
+              "pronoun",
+              "preposition",
+              "conjunction",
+              "particle",
+              "proper_noun"
+            ]
+          },
+          "register": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "colloquial",
+              "slang",
+              "formal",
+              "literary"
+            ]
+          },
+          "short": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lemma",
+          "transcription",
+          "pos",
+          "register",
+          "short",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "candidates"
+  ],
+  "additionalProperties": false
+}

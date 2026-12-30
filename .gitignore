@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+
+# Python benchmark
+benchmark/results/
+__pycache__/
+.venv/
+
+# Android / Gradle
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+.idea/
+*.iml
+*.apk
+*.aab
+
+# Claude Code (personal)
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
