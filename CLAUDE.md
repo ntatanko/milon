@@ -8,8 +8,9 @@ Audience: readers who already know Hebrew grammar but lack vocabulary, so the UI
 transcription, not niqqud.
 
 ## Current stage (2026-12-30; update when it changes)
-Stage 3 of `docs/ROADMAP.md`: LLM benchmark in Python (`benchmark/`). Dataset, prompts and
-JSON schemas are ready. Next: `benchmark/run.py` and `benchmark/score.py`.
+Stage 3 of `docs/ROADMAP.md`: LLM benchmark in Python (`benchmark/`). Dataset, prompts,
+JSON schemas, `benchmark/run.py` and `benchmark/score.py` are ready. Next: keys in
+`benchmark/.env`, a smoke test on each API, then the full runs.
 There is no Android project yet (no `app/`, no `gradlew`): it appears at stage 5. Do not
 create it and do not write Kotlin until the benchmark has picked a model.
 

@@ -6,8 +6,8 @@
 
 **Допущения (поправить, если неверно):**
 - схема работы A: Android Studio на M1 + Pixel 6a по USB;
-- M1 — это MacBook Air; объём RAM ещё не проверен → планируем как для 8 GB (проверка
-  на Pixel, без эмулятора);
+- M1 — это MacBook Air; RAM 8 GB (проверено 2026-12-30),
+  поэтому проверка на Pixel, без эмулятора;
 - Gemini: второе мнение через Antigravity CLI (`agy`) + кандидат в бенчмарке через платный API;
   PAL не нужен.
 
@@ -59,13 +59,13 @@
       `claude/lookup-sources.md`; OpenAI — только если дойдёт до GPT-5.4 mini).
 - [x] Папка подготовлена к Claude Code (2026-12-30): `.gitignore`, `.claude/settings.json`,
       в `CLAUDE.md` текущий этап и правила общения.
-- [ ] Git (перенесён сюда с этапа 5): `git init`, первый коммит; приватный репозиторий
-      на GitHub — по желанию.
+- [x] Git (перенесён сюда с этапа 5): первый коммит (2026-12-30), публичный репозиторий
+      https://github.com/ntatanko/milon.
 - [x] ОК на `docs/BENCHMARK-PLAN.md`; черновик датасета — `benchmark/data/`.
 - [x] Сверка разметки в таблице (2026-12-26, все 70 строк).
 - [x] Промпты и JSON-схемы `v1` (2026-12-26): `benchmark/prompts/`, `benchmark/schema/`.
-- [ ] `run.py` и `score.py` — **следующий шаг, в Claude Code**.
-- [ ] Ключи в `benchmark/.env`: Anthropic Console (Haiku 5.5, Sonnet 5.6) и Gemini API (3.5 Flash-Lite).
+- [x] `run.py` и `score.py` (2026-12-30), проверены на выдуманных ответах, без платных запросов.
+- [ ] **Следующий шаг.** Ключи в `benchmark/.env`: Anthropic Console (Haiku 5.5, Sonnet 5.6) и Gemini API (3.5 Flash-Lite).
       Уточнить, от кого текущий платный ключ.
 - [x] Датасет и метрики (утверждены вместе с планом):
 
@@ -89,7 +89,7 @@
 - [ ] Итог → `claude/lookup-sources.md` и ARCHITECTURE; закрыть вопрос в SPEC.
 
 ## Этап 4. Настройка M1 (параллельно с этапом 3)
-- [ ] RAM: `sysctl -n hw.memsize | awk '{print $1/1073741824" GB"}'` → строка таблицы в `PLUGINS.md`.
+- [x] RAM: 8 GB (2026-12-30) → в `PLUGINS.md` строка «8 GB»: без эмулятора, проверка на Pixel.
 - [ ] Homebrew, Android Studio, Android SDK, `JAVA_HOME` → JBR Studio.
 - [ ] Pixel 6a: параметры разработчика, отладка по USB, `adb devices`.
 - [ ] Пустой проект «Hello World» запускается на Pixel.
