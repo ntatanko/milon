@@ -5,18 +5,18 @@
 Статус на 2026-12-30: **установка не отмечена ни для одного плагина** (чек-лист внизу).
 
 ## Машины
-- **M1 (MacBook Air) — основная машина проекта.** RAM 8 GB (проверено 2026-12-30): в таблице ниже действует строка «8 GB».
-- **M4** — запасная.
+- **M4 — основная машина проекта.** RAM 16 GB (2026-12-30): в таблице ниже действует строка «16 GB».
+- **M1 (MacBook Air)** — запасная. RAM 8 GB (2026-12-30): строка «8 GB».
 - **NVIDIA DGX Spark** — удалённо по SSH, вспомогательная (см. раздел «DGX Spark» ниже).
 
 Плагины и их бинарники ставятся на каждой машине отдельно (Homebrew, `~/.claude`),
 через git они не переносятся.
 
-### Что запускать на M1 в зависимости от памяти
+### Что запускать в зависимости от памяти
 Официально (developer.android.com): Studio — минимум 8 GB, Studio + эмулятор — минимум 16 GB,
 рекомендуется 32 GB.
 
-| RAM на M1 | Android Studio | Эмулятор | kotlin-lsp | Проверка UI |
+| RAM | Android Studio | Эмулятор | kotlin-lsp | Проверка UI |
 |---|---|---|---|---|
 | 8 GB | да, но тесно | нет | по желанию, не одновременно со Studio | реальный телефон по USB / Wi-Fi + Oh My Android |
 | 16 GB | да | один AVD, RAM AVD 2 GB | да | эмулятор или телефон + Oh My Android |
@@ -25,8 +25,8 @@
 ## Сводка
 | Плагин | Источник | Когда включать | Решение |
 |---|---|---|---|
-| kotlin-lsp | Anthropic, `claude-plugins-official` | этап 5 ROADMAP: первый Kotlin-код | ставить на M1 (на 8 GB — по желанию) |
-| Oh My Android | сообщество, Anthropic Directory | первый экран UI | ставить на M1 |
+| kotlin-lsp | Anthropic, `claude-plugins-official` | этап 5 ROADMAP: первый Kotlin-код | ставить на M4 (на M1 — по желанию) |
+| Oh My Android | сообщество, Anthropic Directory | первый экран UI | ставить на M4 |
 | Android Emulator QA Plugin | сообщество, Anthropic Directory | — | запасной вариант, если Oh My Android не заработает |
 | github | GitHub, Anthropic Directory | если репо на GitHub и нужны issues/PR | по желанию |
 | code-review | Anthropic, Anthropic Directory | работа через PR перед релизом | позже |
@@ -97,7 +97,7 @@ kotlin-language-server; два LSP на `.kt` конфликтуют.
 
 ## Этап 2 — когда появится первый экран (читалка / карточка слова)
 
-### Oh My Android (M1)
+### Oh My Android (M4)
 MCP-сервер к macOS-приложению: скриншоты (1 px = 1 dp), дерево UI, тапы и ввод, logcat,
 данные приложения, а также переключение локали/RTL, тёмной темы, масштаба шрифта, TalkBack.
 Для иврит/английский читалки главный плюс — быстрая проверка start/end и направления
@@ -181,15 +181,15 @@ x86-64 Linux. Обходные пути (самосборный `aapt2`) хру�
 | Bugsee | отчёты о крашах — после выхода в Play Store |
 
 ## Чек-лист включения
-**M1 (основная)**
-- [x] Узнать RAM: 8 GB (2026-12-30), строка «8 GB» в таблице выше
+**M4 (основная)**
+- [x] Узнать RAM: 16 GB (2026-12-30), строка «16 GB» в таблице выше
 - [ ] `/opt/homebrew/bin` в `PATH`, `JAVA_HOME` → JBR Android Studio, `java -version` ≥ 17
 - [ ] `brew install JetBrains/utils/kotlin-lsp`, `which kotlin-lsp`
 - [ ] `/plugin install kotlin-lsp@claude-plugins-official`, проверка по шагам выше
 - [ ] Первый экран готов → телефон с отладкой по USB/Wi-Fi **или** AVD arm64-v8a (16 GB+), голос `he-IL`
 - [ ] `brew install --cask ateymoori/tap/oh-my-android` + плагин Oh My Android
 
-**M4 (запасная)**
+**M1 (запасная, 8 GB)**
 - [ ] То же для kotlin-lsp при необходимости
 
 - [ ] Обновить статус в начале этого файла

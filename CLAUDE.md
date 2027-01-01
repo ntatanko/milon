@@ -45,8 +45,8 @@ Read before non-trivial work:
 ```
 
 ## Stack (do not change without asking)
-Kotlin, Jetpack Compose + Material 3, Navigation Compose, single Activity,
-ViewModel + StateFlow, Room, DataStore, OkHttp + kotlinx.serialization,
+Kotlin, Jetpack Compose + Material 3, Navigation 3 (`androidx.navigation3`), single Activity,
+ViewModel + StateFlow, Room 3 (`androidx.room3`, KSP), DataStore, OkHttp + kotlinx.serialization,
 manual DI via `AppContainer`, coroutines/Flow. minSdk 26.
 
 ## Workflow rules
@@ -121,8 +121,9 @@ manual DI via `AppContainer`, coroutines/Flow. minSdk 26.
 - Benchmark keys live only in `benchmark/.env` (gitignored); `run.py` loads them from there.
   Never export `ANTHROPIC_API_KEY` in the shell: Claude Code would use it instead of the
   subscription.
-- The app's LLM API key lives in `local.properties` → `BuildConfig`. Never commit it, never log it,
-  never print it.
+- The app's LLM API key is typed on the settings screen and stored only on the phone (DataStore).
+  Never put it in `BuildConfig`, the APK, git or GitHub Actions (the repository is public),
+  never log it, never include it in the JSON backup or Android auto backup.
 - `local.properties` must stay in `.gitignore`.
 
 ## Hebrew text rules (tested in `text/hebrew/`)
