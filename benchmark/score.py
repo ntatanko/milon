@@ -123,6 +123,13 @@ def parse_answer(record, validators):
     return answer, None
 
 
+def valid_stress(answer):
+    """`lemma_stress` if the app would accept it, else None: one `*` before a Hebrew letter in `lemma`."""
+    stress = answer.get("lemma_stress") or ""
+    same_word = norm_word(stress.replace("*", "")) == norm_word(answer.get("lemma"))
+    return stress if stress.count("*") == 1 and re.search(r"\*[א-ת]", stress) and same_word else None
+
+
 # --- Comparison --------------------------------------------------------------------------
 
 def compare(row, answer):
@@ -158,7 +165,7 @@ def compare(row, answer):
             check("lemma_stress", gold["lemma_stress"], answer.get("lemma_stress"))
             # The same words transcribed by code from the answer's own niqqud and stress.
             # Phrases have neither field, so model and code are compared on single words only.
-            code = transcribe(answer.get("lemma_niqqud") or "", answer.get("lemma_stress"))
+            code = transcribe(answer.get("lemma_niqqud") or "", valid_stress(answer))
             for name, text in (("model", received), ("code", code)):
                 check(f"{name}: letters", gold["transcription"], text, without_stress)
                 check(f"{name}: letters+stress", gold["transcription"], text, norm_tr)
