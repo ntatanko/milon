@@ -91,6 +91,9 @@ class BenchmarkTest(unittest.TestCase):
     def test_transcription_by_code_is_scored_separately(self):
         failed = self.failed("tap-001", transcription="хэ́дер", lemma_niqqud="חֶדֶר")
         self.assertEqual(failed, {"transcription", "transcription+stress"})
+        # Cyrillic letters in lemma_stress: the app ignores it, so the code gets no stress either.
+        failed = self.failed("manual-001", lemma_niqqud="מַחְשֵׁב", lemma_stress="мах*שב")
+        self.assertEqual(failed, {"lemma_stress", "code: letters+stress"})
 
     def test_prefix_candidates(self):
         def rests(word):
